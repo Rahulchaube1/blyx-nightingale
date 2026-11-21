@@ -1,0 +1,57 @@
+{
+  "name": "blyx-nightingale",
+  "displayName": "Blyx Nightingale",
+  "description": "Bound a percentile from histogram counts without inventing a within-bin value.",
+  "version": "0.1.0",
+  "publisher": "RahulChaube",
+  "license": "(MIT OR Apache-2.0)",
+  "icon": "logo.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "blyx",
+    "nightingale",
+    "framework"
+  ],
+  "homepage": "https://www.blyx-lang.space/packages/nightingale",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-nightingale.git",
+    "directory": "editor"
+  },
+  "bugs": {
+    "url": "https://github.com/Rahulchaube1/blyx-nightingale/issues"
+  },
+  "extensionDependencies": [
+    "RahulChaube.blyx-language"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets/framework.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "nightingale.start",
+        "title": "Get started with Nightingale",
+        "description": "Bound a percentile from histogram counts without inventing a within-bin value.",
+        "steps": [
+          {
+            "id": "run",
+            "title": "Run the Nightingale example",
+            "description": "Create an empty .blyx file, insert blyx-nightingale-demo and choose **Blyx: Run File**.\n[Open the documentation](https://www.blyx-lang.space/packages/nightingale)",
+            "media": {
+              "markdown": "walkthrough.md"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
