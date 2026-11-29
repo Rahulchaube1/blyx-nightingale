@@ -6,6 +6,9 @@ Bound a percentile from histogram counts without inventing a within-bin value. T
 
 Histogram counts identify the bucket containing a percentile, not its exact location. Return the interval before deciding whether a threshold was breached. [Prometheus, histogram quantiles](https://prometheus.io/docs/practices/histograms/)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-nightingale](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-nightingale.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-nightingale)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-nightingale** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-nightingale-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/nightingale#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-nightingale-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-nightingale-starter-0.1.0.zip)
