@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(nightingale_batch_header());
+    println!(nightingale_batch_record("2,6\t0,10,30\t0.5\t20.0"));
+    println!(nightingale_batch_record("2,6\t0,10,30\t0.25\t20.0"));
+}
