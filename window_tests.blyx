@@ -1,0 +1,22 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = nightingale_bind_columns("trace_id\tthreshold\tprobability\tedges\tcounts");
+    let result = nightingale_bound_record(binding, "request-42\t20.0\t0.5\t0,10,30\t2,6");
+
+    let a0 = nightingale_batch_record("2,6\t0,10,30\t0.5\t20.0");
+    let b0 = nightingale_bound_record(binding, "request-42\t20.0\t0.5\t0,10,30\t2,6");
+    if len(a0) != len(b0) || at(a0, 0) != 0.0 { process_exit(1); }
+    let mut pos0 = 0; while pos0 < len(a0) { if at(a0, pos0) != at(b0, pos0) { process_exit(2); } pos0 += 1; }
+    let a1 = nightingale_batch_record("2,6\t0,10,30\t0.25\t20.0");
+    let b1 = nightingale_bound_record(binding, "request-42\t20.0\t0.25\t0,10,30\t2,6");
+    if len(a1) != len(b1) || at(a1, 0) != 0.0 { process_exit(1); }
+    let mut pos1 = 0; while pos1 < len(a1) { if at(a1, pos1) != at(b1, pos1) { process_exit(2); } pos1 += 1; }
+    if args_len(nightingale_bind_columns("trace_id\tthreshold\tprobability\tedges\tcounts\tcounts")) != 0 { process_exit(3); }
+    if args_len(nightingale_bind_columns("trace_id")) != 0 { process_exit(4); }
+    if at(nightingale_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
+    if at(nightingale_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+}
