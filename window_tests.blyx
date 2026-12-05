@@ -19,4 +19,12 @@ fn main() {
     if args_len(nightingale_bind_columns("trace_id")) != 0 { process_exit(4); }
     if at(nightingale_bound_record(binding, "too short"), 0) != -1.0 { process_exit(5); }
     if at(nightingale_bound_record(args_new(), ""), 0) != -1.0 { process_exit(6); }
+
+    let exported = nightingale_bind_columns("﻿counts\tedges\tprobability\tthreshold");
+    let clean = nightingale_bind_columns("counts\tedges\tprobability\tthreshold");
+    if args_len(exported) == 0 || args_join(exported, "|") != args_join(clean, "|") { process_exit(41); }
+    let marked_row = nightingale_bound_record(exported, "2,6\t0,10,30\t0.5\t20.0");
+    if len(marked_row) == 0 || at(marked_row, 0) != 0.0 { process_exit(42); }
+    if args_len(nightingale_bind_columns("counts\t﻿edges\tprobability\tthreshold")) != 0 { process_exit(43); }
+    if args_len(nightingale_bind_columns("﻿﻿counts\tedges\tprobability\tthreshold")) != 0 { process_exit(44); }
 }
